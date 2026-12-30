@@ -1,0 +1,19 @@
+# Attaches an installable mailvetted.zip to each GitHub release (for upload to WordPress.org or manual install).
+name: Release zip
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          mkdir -p build/mailvetted
+          rsync -a --exclude-from=.distignore ./ build/mailvetted/
+          cd build && zip -qr mailvetted.zip mailvetted
+      - run: gh release upload "${{ github.event.release.tag_name }}" build/mailvetted.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

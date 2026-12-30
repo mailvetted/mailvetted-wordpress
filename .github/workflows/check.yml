@@ -1,0 +1,23 @@
+name: Plugin check
+on:
+  push:
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.3", "8.5"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+      - run: find . -name "*.php" -not -path "./.git/*" -print0 | xargs -0 -n1 php -l
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          exclude-directories: ".github"
