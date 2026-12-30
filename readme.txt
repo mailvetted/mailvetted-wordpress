@@ -4,7 +4,7 @@ Tags: email verification, email validation, disposable email, woocommerce, conta
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,9 @@ form's validation: it returns an error message, or null when the address is acce
 2. A mistyped address on a registration form.
 
 == Changelog ==
+
+= 1.0.1 =
+* Short plugin name, so the plugin's address is /plugins/mailvetted.
 
 = 1.0.0 =
 * First release.

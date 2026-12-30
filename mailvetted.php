@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Mailvetted – Email Verification for Forms
+ * Plugin Name:       Mailvetted
  * Plugin URI:        https://mailvetted.com/?utm_source=wordpress&utm_medium=plugin
  * Description:       Stops fake, mistyped and disposable email addresses at signup, checkout and contact forms. Works with WordPress registration, WooCommerce, Contact Form 7, WPForms, Gravity Forms and Elementor Forms.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Mailvetted
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MAILVETTED_VERSION', '1.0.0' );
+define( 'MAILVETTED_VERSION', '1.0.1' );
 define( 'MAILVETTED_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-mailvetted-api.php';
